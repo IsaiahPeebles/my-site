@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      document.documentElement.classList.add("js");
+      if (document.prerendering) {
+        document.documentElement.classList.add("prerendering");
+        document.addEventListener(
+          "prerenderingchange",
+          () => document.documentElement.classList.remove("prerendering"),
+          { once: true }
+        );
+      }
+    </script>
+    <meta
+      name="description"
+      content="A dashboard of six tested metrics on how MDN Web Docs' content work moves, built from public GitHub data."
+    />
+    <title>Documentation metrics dashboard | Isaiah Peebles</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isaiahpeebles.com/docs-metrics.html" />
+    <meta property="og:title" content="Documentation metrics dashboard | Isaiah Peebles" />
+    <meta property="og:description" content="A dashboard of six tested metrics on how MDN Web Docs' content work moves, built from public GitHub data." />
+    <meta property="og:image" content="https://isaiahpeebles.com/assets/projects/mdn-docs-metrics-dashboard.jpg" />
+    <meta property="og:image:width" content="1442" />
+    <meta property="og:image:height" content="840" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='20' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIP%3C/text%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=39" />
+    <script defer src="js/main.js?v=28"></script>
+    <link rel="expect" href="#main" blocking="render" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/*.pdf" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Isaiah Peebles</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="about.html">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#contact">Contact</a>
+          <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </nav>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="section project" id="docs-metrics" aria-labelledby="p5-title">
+        <div class="container doc-row">
+          <aside class="side-notes" aria-label="Project details">
+            <dl>
+              <dt>Tools</dt>
+              <dd>Python, SQLite, SQL, Streamlit, GitHub REST API</dd>
+              <dt>Data</dt>
+              <dd>2,413 issues and PRs and 2,631 comments from mdn/content, 90 days to 2026-11-11</dd>
+              <dt>Source</dt>
+              <dd><a href="https://github.com/IsaiahPeebles/Documentation_Metrics_Dashboard" target="_blank" rel="noopener">The repository on GitHub</a></dd>
+              <dt>How</dt>
+              <dd>Built with Claude Code agents. I set the scope, made the decisions, and reviewed and approved the work.</dd>
+            </dl>
+          </aside>
+          <div class="doc-body">
+            <p class="more-link back-link"><a href="index.html#projects">All projects</a></p>
+            <h1 id="p5-title">Documentation metrics dashboard</h1>
+            <figure class="project-media">
+              <video src="assets/projects/mdn-docs-metrics-dashboard.mp4" poster="assets/projects/mdn-docs-metrics-dashboard.jpg"
+                autoplay muted loop playsinline controls preload="metadata"
+                aria-label="Walkthrough of the dashboard: headline numbers, throughput, cycle time, backlog age, response time, and labels"></video>
+            </figure>
+            <dl class="project-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>Docs teams are asked whether things are getting better, and usually answer from gut feel. MDN Web Docs runs its content in the open on GitHub, so the answer can be measured.</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>A resumable pipeline that pulls MDN's issues, pull requests, and comments into SQLite. Written definitions for six metrics, each one a tested SQL query, shown in an interactive dashboard.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>Over 90 days: 452 issues closed, 837 PRs merged by people, a median of 26 days from issue to close, and 65 hours to a first human reply. Every number traces back to a named query.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <section class="section">
+        <div class="container doc-row">
+          <h2 class="side-head">A closer look</h2>
+          <div class="doc-body doc-body--board">
+            <div class="shots">
+              <figure class="project-media">
+                <a href="assets/projects/dashboard-overview.png"><img src="assets/projects/dashboard-overview.png" alt="Top of the dashboard: a date range picker, the data source and fetch time, five headline numbers, and the start of the throughput chart." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>Headline numbers for the 90 days, with the data source and fetch time stated above them.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/dashboard-throughput.png"><img src="assets/projects/dashboard-throughput.png" alt="Bar chart of items closed per week with a line for the four-week average." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>Throughput: items closed per week with a four-week average.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/dashboard-cycle-time.png"><img src="assets/projects/dashboard-cycle-time.png" alt="Line chart of days from open to close by week, showing the median and the 85th percentile." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>Cycle time from open to close: the median and the 85th percentile.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/dashboard-backlog.png"><img src="assets/projects/dashboard-backlog.png" alt="Bar chart of open items grouped by how long they have been open." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>The open backlog grouped by age.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/dashboard-first-response.png"><img src="assets/projects/dashboard-first-response.png" alt="Line chart of hours until the first reply on an issue by week, showing the median and the 85th percentile." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>Time to first response: hours until someone other than the reporter comments.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/dashboard-labels.png"><img src="assets/projects/dashboard-labels.png" alt="Two bar charts of labels: the most common by volume and the slowest by median cycle time." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>Labels: which arrive most, and which wait longest.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container doc-row">
+          <h2 class="side-head">Decisions</h2>
+          <div class="doc-body">
+            <dl class="skill-list">
+              <div>
+                <dt>Which repository</dt>
+                <dd>mdn/content, over kubernetes/website and microsoft/vscode-docs. It is large, well known, and has active labels and triage.</dd>
+              </div>
+              <div>
+                <dt>Bots</dt>
+                <dd>Shown as their own series. The headline counts of issues and pull requests leave them out, so those numbers are people's work.</dd>
+              </div>
+              <div>
+                <dt>Time to first response</dt>
+                <dd>Measured from the repository-wide comment stream, not issue by issue. It gives the same answer for a small fraction of the API requests.</dd>
+              </div>
+              <div>
+                <dt>A correction to the data window</dt>
+                <dd>The first wording counted only items created inside the window. That dropped older items closed inside it, which would have understated throughput and cycle time. It was caught in review before any number was reported. The window now takes anything created, closed, or updated in it, plus everything still open.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container doc-row">
+          <h2 class="side-head">Limits</h2>
+          <div class="doc-body">
+            <ul class="plain-list">
+              <li>A snapshot of 90 days, from 2026-08-13 to 2026-11-11. It is not live.</li>
+              <li>It measures activity on GitHub. It says nothing about how good the docs are or how many people read them.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container doc-row">
+          <div class="doc-body">
+            <p class="more-link">Next project: <a href="open-library-docs.html">Docs-as-code site for a public API</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Isaiah Peebles, technical writer</p>
+        <ul class="footer-links">
+          <li><a href="mailto:isaiahpeebles001@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        </ul>
+        <p class="colophon" data-colophon></p>
+      </div>
+    </footer>
+  </body>
+</html>

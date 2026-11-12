@@ -3,3 +3,7 @@
 
 # Local Playwright files
 .playwright-mcp/
+
+# Local working notes, not for the public site
+HANDOFF.md
+.claude/

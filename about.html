@@ -17,9 +17,17 @@
     </script>
     <meta
       name="description"
-      content="About Isaiah Peebles: technical writer focused on documentation, workflow improvement, and automation."
+      content="About Isaiah Peebles, a technical writer who improves documentation workflows and automates manual work."
     />
     <title>About | Isaiah Peebles</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isaiahpeebles.com/about.html" />
+    <meta property="og:title" content="About | Isaiah Peebles" />
+    <meta property="og:description" content="About Isaiah Peebles, a technical writer who improves documentation workflows and automates manual work." />
+    <meta property="og:image" content="https://isaiahpeebles.com/assets/projects/open-library-docs-site.jpg" />
+    <meta property="og:image:width" content="1442" />
+    <meta property="og:image:height" content="840" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='20' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIP%3C/text%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"
@@ -30,8 +38,8 @@
       href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20" />
-    <script defer src="js/main.js?v=20"></script>
+    <link rel="stylesheet" href="css/styles.css?v=39" />
+    <script defer src="js/main.js?v=28"></script>
     <link rel="expect" href="#main" blocking="render" />
     <script type="speculationrules">
       {
@@ -56,9 +64,9 @@
       <div class="container header-inner">
         <a class="brand" href="index.html">Isaiah Peebles</a>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="about.html" aria-current="page">About<span class="nav-marker" aria-hidden="true"></span></a>
-          <a href="projects.html">Projects</a>
-          <a href="contact.html">Contact</a>
+          <a href="about.html">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#contact">Contact</a>
           <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </nav>
         <button
@@ -73,42 +81,13 @@
     </header>
 
     <main id="main">
-      <section class="page-intro">
+      <section class="section" aria-labelledby="about-title">
         <div class="container doc-row">
-          <div class="doc-body doc-body--offset">
-            <h1>About</h1>
-            <p class="lead">
-              I'm a technical writer who improves documentation workflows and
-              cuts manual work through automation. I care about one thing above all: the reader gets it the first time.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div class="pane-content">
-
-      <section class="section" aria-labelledby="do-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="do-title">What I do</h2>
+          <h1 class="side-head" id="about-title">About</h1>
           <div class="doc-body">
-            <ul class="plain-list">
-              <li>Write clear, structured technical documentation</li>
-              <li>Improve documentation workflows and processes</li>
-              <li>Build internal tools that remove manual, repetitive work</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="impact-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="impact-title">Impact</h2>
-          <div class="doc-body">
-            <ul class="plain-list">
-              <li>Cut documentation turnaround from about a week to about a day</li>
-              <li>Built Python tools for document comparison and change tracking</li>
-              <li>Supported publish-ready documentation used by customers and internal teams</li>
-            </ul>
+            <p class="lead">I'm a technical writer who improves documentation workflows and cuts manual work through automation. I care about one thing above all: the reader gets it the first time.</p>
+            <p>I studied technical writing and user experience at the University of Texas at El Paso. My published work includes editorial work on AMD's Software Optimization Guide for the Zen5 microarchitecture, where I worked with subject matter experts on how the content was organized and formatted.</p>
+            <p>I also write code when it saves writers or readers time. I built a Python tool that compares Excel files and writes a PDF change log, which took a documentation update from about a week to about a day. More recently I built a docs-as-code site for a public API and a dashboard that measures how a docs team's work moves.</p>
           </div>
         </div>
       </section>
@@ -144,7 +123,6 @@
           </div>
         </div>
       </section>
-      </div>
     </main>
 
     <footer class="site-footer">

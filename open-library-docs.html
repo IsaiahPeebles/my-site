@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      document.documentElement.classList.add("js");
+      if (document.prerendering) {
+        document.documentElement.classList.add("prerendering");
+        document.addEventListener(
+          "prerenderingchange",
+          () => document.documentElement.classList.remove("prerendering"),
+          { once: true }
+        );
+      }
+    </script>
+    <meta
+      name="description"
+      content="An unofficial docs-as-code site for the Open Library API: quickstart, task guides, and a tested OpenAPI reference."
+    />
+    <title>Docs-as-code site for a public API | Isaiah Peebles</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isaiahpeebles.com/open-library-docs.html" />
+    <meta property="og:title" content="Docs-as-code site for a public API | Isaiah Peebles" />
+    <meta property="og:description" content="An unofficial docs-as-code site for the Open Library API: quickstart, task guides, and a tested OpenAPI reference." />
+    <meta property="og:image" content="https://isaiahpeebles.com/assets/projects/open-library-docs-site.jpg" />
+    <meta property="og:image:width" content="1442" />
+    <meta property="og:image:height" content="840" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='20' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIP%3C/text%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=39" />
+    <script defer src="js/main.js?v=28"></script>
+    <link rel="expect" href="#main" blocking="render" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/*.pdf" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Isaiah Peebles</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="about.html">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#contact">Contact</a>
+          <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </nav>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="section project" id="open-library-docs" aria-labelledby="p4-title">
+        <div class="container doc-row">
+          <aside class="side-notes" aria-label="Project details">
+            <dl>
+              <dt>Tools</dt>
+              <dd>MkDocs Material, OpenAPI 3.1, Vale, Spectral, GitHub Actions</dd>
+              <dt>Skills</dt>
+              <dd>Docs as code, information architecture, API reference</dd>
+              <dt>Live site</dt>
+              <dd><a href="https://isaiahpeebles.github.io/Docs_as_Code_Site/" target="_blank" rel="noopener">Read the docs</a></dd>
+              <dt>Source</dt>
+              <dd><a href="https://github.com/IsaiahPeebles/Docs_as_Code_Site" target="_blank" rel="noopener">The repository on GitHub</a></dd>
+              <dt>Compare</dt>
+              <dd><a href="https://openlibrary.org/developers/api" target="_blank" rel="noopener">The official Open Library API docs</a></dd>
+              <dt>How</dt>
+              <dd>Built with Claude Code agents. I set the scope, made the decisions, and reviewed and approved the work.</dd>
+            </dl>
+          </aside>
+          <div class="doc-body">
+            <p class="more-link back-link"><a href="index.html#projects">All projects</a></p>
+            <h1 id="p4-title">Docs-as-code site for a public API</h1>
+            <figure class="project-media">
+              <video src="assets/projects/open-library-docs-site.mp4" poster="assets/projects/open-library-docs-site.jpg"
+                autoplay muted loop playsinline controls preload="metadata"
+                aria-label="Walkthrough of the docs site: quickstart, a task guide, the OpenAPI reference, and site search"></video>
+            </figure>
+            <p class="actions"><a class="button button-primary" href="https://isaiahpeebles.github.io/Docs_as_Code_Site/" target="_blank" rel="noopener">Read the live docs</a></p>
+            <dl class="project-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>The Open Library API is free and useful, but its docs are scattered, so a new developer has to piece together how to make a first call.</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>An unofficial docs site: a quickstart, five task guides, and a hand-written OpenAPI reference. Every code sample was run against the live API and shows real output.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>One command checks the whole site: style rules, the spec against saved real responses, the build, and every link. The docs are tested like code.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <section class="section">
+        <div class="container doc-row">
+          <h2 class="side-head">A closer look</h2>
+          <div class="doc-body doc-body--board">
+            <div class="shots">
+              <figure class="project-media">
+                <a href="assets/projects/docs-home.png"><img src="assets/projects/docs-home.png" alt="Home page of the unofficial Open Library API docs, with a warning that the docs are unofficial, a Start here list and a table of tasks and endpoints." width="2880" height="1800" loading="lazy" /></a>
+                <figcaption>The home page: an unofficial-docs notice first, then where to start and what each endpoint does.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/docs-quickstart.png"><img src="assets/projects/docs-quickstart.png" alt="Quickstart page with prerequisites, a rate limits note, and a curl command followed by its JSON output." width="2880" height="2400" loading="lazy" /></a>
+                <figcaption>The quickstart: a first search call in curl or Python, with the real response underneath.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/docs-api-reference.png"><img src="assets/projects/docs-api-reference.png" alt="API reference page with a note that it is unofficial and partial, a servers table, and the parameters of the search endpoint." width="2880" height="2600" loading="lazy" /></a>
+                <figcaption>The API reference, built from an OpenAPI 3.1 description written by hand.</figcaption>
+              </figure>
+              <figure class="project-media">
+                <a href="assets/projects/docs-errors-guide.png"><img src="assets/projects/docs-errors-guide.png" alt="Errors guide with a table of requests, the status code each returned and the response body, followed by advice for handling them." width="2880" height="2200" loading="lazy" /></a>
+                <figcaption>The errors guide lists what the API actually returned on the day it was tested.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container doc-row">
+          <h2 class="side-head">Decisions</h2>
+          <div class="doc-body">
+            <dl class="skill-list">
+              <div>
+                <dt>Which API</dt>
+                <dd>Open Library, over the USGS Earthquake API and PokéAPI. It is real and widely used, needs no key, and its official docs are thin and scattered.</dd>
+              </div>
+              <div>
+                <dt>OpenAPI description</dt>
+                <dd>Written by hand, not adapted from Open Library's own file. Writing one is the skill this project is meant to show.</dd>
+              </div>
+              <div>
+                <dt>Site generator</dt>
+                <dd>MkDocs Material, over Docusaurus, for its simple Python setup. It reaches end of life in May 2027. I stayed with it because its successor reads the same config, so moving later is cheap.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container doc-row">
+          <h2 class="side-head">Limits</h2>
+          <div class="doc-body">
+            <ul class="plain-list">
+              <li>Unofficial. It is not affiliated with Open Library or the Internet Archive.</li>
+              <li>It covers only the public read endpoints that the guides use.</li>
+              <li>Responses were checked on 2026-11-11. The API can change after that.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container doc-row">
+          <div class="doc-body">
+            <p class="more-link">Next project: <a href="amd-zen5.html">AMD Zen5 Software Optimization Guide</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Isaiah Peebles, technical writer</p>
+        <ul class="footer-links">
+          <li><a href="mailto:isaiahpeebles001@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        </ul>
+        <p class="colophon" data-colophon></p>
+      </div>
+    </footer>
+  </body>
+</html>

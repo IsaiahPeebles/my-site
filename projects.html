@@ -2,192 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <script>
-      document.documentElement.classList.add("js");
-      if (document.prerendering) {
-        document.documentElement.classList.add("prerendering");
-        document.addEventListener(
-          "prerenderingchange",
-          () => document.documentElement.classList.remove("prerendering"),
-          { once: true }
-        );
-      }
-    </script>
-    <meta
-      name="description"
-      content="Project work by Isaiah Peebles: documentation, automation, and practical technical problem-solving."
-    />
     <title>Projects | Isaiah Peebles</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='20' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIP%3C/text%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/styles.css?v=20" />
-    <script defer src="js/main.js?v=20"></script>
-    <link rel="expect" href="#main" blocking="render" />
-    <script type="speculationrules">
-      {
-        "prerender": [
-          {
-            "where": {
-              "and": [
-                { "href_matches": "/*" },
-                { "not": { "href_matches": "/*.pdf" } }
-              ]
-            },
-            "eagerness": "moderate"
-          }
-        ]
-      }
+    <link rel="canonical" href="index.html" />
+    <!-- Projects moved: the board is on the home page and each project has its own page. Keeps old links working. -->
+    <script>
+      const moved = {
+        "#open-library-docs": "open-library-docs.html",
+        "#amd-zen5": "amd-zen5.html",
+        "#docs-metrics": "docs-metrics.html",
+      };
+      location.replace(moved[location.hash] || "index.html#projects");
     </script>
+    <meta http-equiv="refresh" content="0; url=index.html#projects" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">Isaiah Peebles</a>
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="about.html">About</a>
-          <a href="projects.html" aria-current="page">Projects<span class="nav-marker" aria-hidden="true"></span></a>
-          <a href="contact.html">Contact</a>
-          <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        </nav>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          Menu
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="page-intro">
-        <div class="container doc-row">
-          <div class="doc-body doc-body--offset">
-            <h1>Projects</h1>
-            <p class="lead">
-              How I approach technical work: understand the problem, simplify
-              the process, and build something people actually use.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div class="pane-content">
-
-      <article class="section project" id="changelog-tool" aria-labelledby="p1-title">
-        <div class="container doc-row">
-          <aside class="side-notes" aria-label="Project details">
-            <dl>
-              <dt>Tools</dt>
-              <dd>Python, openpyxl, PyMuPDF, Excel</dd>
-            </dl>
-          </aside>
-          <div class="doc-body">
-            <h2 id="p1-title">Excel change log PDF tool</h2>
-            <dl class="project-facts">
-              <div>
-                <dt>Problem</dt>
-                <dd>Reviewing changes across Excel-based documentation was slow, and the results were hard to share in a form others could read quickly.</dd>
-              </div>
-              <div>
-                <dt>What I built</dt>
-                <dd>A Python workflow that compares Excel files, finds changes across every sheet, and generates a structured PDF change log for review.</dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>Less manual comparison, clearer revision history, and changes stakeholders can review and understand at a glance.</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </article>
-
-      <article class="section project" id="amd-zen5" aria-labelledby="p2-title">
-        <div class="container doc-row">
-          <aside class="side-notes" aria-label="Project details">
-            <dl>
-              <dt>Skills</dt>
-              <dd>Technical documentation, structured writing, revision management, cross-functional collaboration</dd>
-              <dt>Published</dt>
-              <dd><a href="https://docs.amd.com/search/all?query=58455&amp;content-lang=en-US" target="_blank" rel="noopener">View the guide on docs.amd.com</a></dd>
-            </dl>
-          </aside>
-          <div class="doc-body">
-            <h2 id="p2-title">AMD Zen5 Software Optimization Guide</h2>
-            <dl class="project-facts">
-              <div>
-                <dt>Problem</dt>
-                <dd>Processor optimization guidance has to be clear and exact for developers writing performance-sensitive software.</dd>
-              </div>
-              <div>
-                <dt>What I worked on</dt>
-                <dd>Contributed to AMD's published guide on software optimization for the Zen5 microarchitecture, written for compiler, assembler, and low-level software developers.</dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>Helped release public documentation that explains architecture behavior, optimization trade-offs, and performance recommendations.</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </article>
-
-      <article class="section project" id="workflow-optimization" aria-labelledby="p3-title">
-        <div class="container doc-row">
-          <aside class="side-notes" aria-label="Project details">
-            <dl>
-              <dt>Tools</dt>
-              <dd>Python, Excel workflows, documentation systems</dd>
-              <dt>Turnaround</dt>
-              <dd><del>About a week</del> <ins>About a day</ins></dd>
-            </dl>
-          </aside>
-          <div class="doc-body">
-            <h2 id="p3-title">Documentation workflow optimization</h2>
-            <dl class="project-facts">
-              <div>
-                <dt>Problem</dt>
-                <dd>Documentation updates needed manual coordination and review across many files, which made turnaround slow and output inconsistent.</dd>
-              </div>
-              <div>
-                <dt>What I did</dt>
-                <dd>Mapped the workflow, found the bottlenecks, and automated the repetitive steps to streamline updates and standardize output.</dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>Turnaround dropped from about a week to about a day, with more consistent, reliable deliverables.</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </article>
-      </div>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>Isaiah Peebles, technical writer</p>
-        <ul class="footer-links">
-          <li><a href="mailto:isaiahpeebles001@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-        </ul>
-        <p class="colophon" data-colophon></p>
-      </div>
-    </footer>
+    <p><a href="index.html#projects">Projects are now on the home page.</a></p>
   </body>
 </html>

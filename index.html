@@ -20,6 +20,14 @@
       content="Isaiah Peebles is a technical writer who makes complex technical work easy to understand and builds automation that cuts documentation turnaround time."
     />
     <title>Isaiah Peebles | Technical Writer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isaiahpeebles.com/" />
+    <meta property="og:title" content="Isaiah Peebles | Technical Writer" />
+    <meta property="og:description" content="Isaiah Peebles is a technical writer who makes complex technical work easy to understand and builds automation that cuts documentation turnaround time." />
+    <meta property="og:image" content="https://isaiahpeebles.com/assets/projects/open-library-docs-site.jpg" />
+    <meta property="og:image:width" content="1442" />
+    <meta property="og:image:height" content="840" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='20' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIP%3C/text%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"
@@ -30,8 +38,8 @@
       href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20" />
-    <script defer src="js/main.js?v=20"></script>
+    <link rel="stylesheet" href="css/styles.css?v=39" />
+    <script defer src="js/main.js?v=28"></script>
     <link rel="expect" href="#main" blocking="render" />
     <script type="speculationrules">
       {
@@ -54,11 +62,11 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="index.html">Isaiah Peebles</a>
+        <a class="brand" href="#top">Isaiah Peebles</a>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="about.html">About</a>
-          <a href="projects.html">Projects</a>
-          <a href="contact.html">Contact</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
           <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </nav>
         <button
@@ -88,7 +96,7 @@
             </p>
             <div class="actions">
               <a class="button button-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
-              <a class="button button-secondary" href="projects.html">See my work</a>
+              <a class="button button-secondary" href="#projects">See my work</a>
             </div>
           </div>
           </div>
@@ -158,137 +166,86 @@
 
       <div class="pane-content">
 
-      <section class="section" id="before-after" aria-labelledby="changes-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="changes-title">Before and after</h2>
-          <div class="doc-body doc-body--wide">
-            <p class="section-intro">
-              What changed in the documentation workflows I worked on.
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <h2 class="side-head board-head" id="projects-title">Projects</h2>
+          <ul class="board">
+            <li class="pin">
+              <a href="open-library-docs.html">
+                <span class="pin-label">Project 1: <b>Docs as code</b></span>
+                <span class="pin-frame"><img src="assets/projects/open-library-docs-site.jpg" alt="" width="1442" height="840" /></span>
+                <span class="pin-caption">
+                  <strong class="pin-title">Open Library docs site</strong>
+                  <span class="pin-line">A tested docs site for a public API with scattered docs</span>
+                  <span class="pin-tags"><span>MkDocs</span><span>OpenAPI</span><span>Vale</span></span>
+                </span>
+              </a>
+            </li>
+            <li class="pin">
+              <a href="amd-zen5.html">
+                <span class="pin-label">Project 2: <b>Published docs</b></span>
+                <span class="pin-frame"><img src="assets/projects/amd-zen5.jpg" alt="" width="1442" height="840" /></span>
+                <span class="pin-caption">
+                  <strong class="pin-title">AMD Zen5 optimization guide</strong>
+                  <span class="pin-line">A public guide for developers tuning software for Zen5</span>
+                  <span class="pin-tags"><span>Editing</span><span>Content architecture</span></span>
+                </span>
+              </a>
+            </li>
+            <li class="pin">
+              <a href="docs-metrics.html">
+                <span class="pin-label">Project 3: <b>Data</b></span>
+                <span class="pin-frame"><img src="assets/projects/mdn-docs-metrics-dashboard.jpg" alt="" width="1442" height="840" /></span>
+                <span class="pin-caption">
+                  <strong class="pin-title">Docs metrics dashboard</strong>
+                  <span class="pin-line">Six tested metrics on how MDN's docs work moves</span>
+                  <span class="pin-tags"><span>Python</span><span>SQLite</span><span>Streamlit</span></span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <h2 class="side-head board-head" id="contact-title">Contact</h2>
+          <div class="contact-stage">
+          <ul class="seals">
+            <li>
+              <a class="seal" href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <text class="seal-mark seal-mark--sans" x="60" y="60">in</text>
+                </svg>
+                <span class="seal-label">LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a class="seal seal--main" href="mailto:isaiahpeebles001@gmail.com">
+                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <text class="seal-mark" x="60" y="60">IP</text>
+                </svg>
+                <span class="seal-label">Email</span>
+              </a>
+            </li>
+            <li>
+              <a class="seal" href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">
+                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <text class="seal-mark seal-mark--code" x="60" y="60">&lt;/&gt;</text>
+                </svg>
+                <span class="seal-label">GitHub</span>
+              </a>
+            </li>
+          </ul>
+            <p class="email-line">
+              <a href="mailto:isaiahpeebles001@gmail.com">isaiahpeebles001@gmail.com</a>
             </p>
-            <table class="changelog">
-              <thead>
-                <tr>
-                  <th scope="col">Area</th>
-                  <th scope="col">Before</th>
-                  <th scope="col">After</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Documentation turnaround</th>
-                  <td data-label="Before">About a week</td>
-                  <td data-label="After"><ins>About a day</ins></td>
-                </tr>
-                <tr>
-                  <th scope="row">Reviewing Excel revisions</th>
-                  <td data-label="Before">Manual, sheet-by-sheet comparison</td>
-                  <td data-label="After"><ins>Automatic PDF change log built in Python</ins></td>
-                </tr>
-                <tr>
-                  <th scope="row">Document updates</th>
-                  <td data-label="Before">Inconsistent from file to file</td>
-                  <td data-label="After"><ins>Standardized, repeatable output</ins></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="tool-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="tool-title">The tool, running</h2>
-          <div class="doc-body doc-body--wide">
-            <p class="section-intro">My Excel change log tool, from command to finished report. Example data.</p>
-            <div class="demo" data-demo>
-              <div class="demo-pane demo-code">
-                <pre><code><span class="line" data-type>$ python changelog.py spec_v1.xlsx spec_v2.xlsx</span>
-<span class="line">Comparing 14 sheets...</span>
-<span class="line">37 changes found</span>
-<span class="line">Saved changelog.pdf</span></code></pre>
-              </div>
-              <div class="demo-pane demo-doc">
-                <p class="doc-title">Change log: spec_v2.xlsx</p>
-                <p class="doc-meta">37 changes across 6 sheets</p>
-                <ul class="doc-list">
-                  <li><b>Timing</b>, row 14: latency <del>4</del> <ins>5</ins> cycles</li>
-                  <li><b>Parameters</b>, row 32: default <del>Off</del> <ins>On</ins></li>
-                  <li><b>Notes</b>, row 7: description rewritten</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="md-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="md-title">Docs as code</h2>
-          <div class="doc-body doc-body--wide">
-            <p class="section-intro">Plain-text source on the left, the page readers get on the right.</p>
-            <div class="demo" data-demo>
-              <div class="demo-pane demo-code">
-                <pre><code><span class="line" data-type>## Install the tool</span>
-<span class="line"> </span>
-<span class="line">Run the setup script once:</span>
-<span class="line"> </span>
-<span class="line">`python setup.py`</span>
-<span class="line"> </span>
-<span class="line">- Works with Excel 2016 and later</span>
-<span class="line">- Saves each report as a PDF</span></code></pre>
-              </div>
-              <div class="demo-pane demo-doc">
-                <p class="doc-title">Install the tool</p>
-                <p>Run the setup script once:</p>
-                <p><code>python setup.py</code></p>
-                <ul class="doc-bullets">
-                  <li>Works with Excel 2016 and later</li>
-                  <li>Saves each report as a PDF</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="work-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="work-title">Selected work</h2>
-          <div class="doc-body">
-            <ul class="work-list">
-              <li>
-                <h3><a href="projects.html#changelog-tool">Excel change log PDF tool</a></h3>
-                <p>A Python workflow that compares Excel files and generates a structured PDF of every change, so reviewers see what moved without hunting for it.</p>
-                <p class="work-meta">Python, openpyxl, PyMuPDF</p>
-              </li>
-              <li>
-                <h3><a href="projects.html#amd-zen5">AMD Zen5 Software Optimization Guide</a></h3>
-                <p>Contributed to AMD's public guide for developers tuning software for the Zen5 microarchitecture.</p>
-                <p class="work-meta">Published technical documentation</p>
-              </li>
-              <li>
-                <h3><a href="projects.html#workflow-optimization">Documentation workflow optimization</a></h3>
-                <p>Found the bottlenecks in a multi-file update process and automated them. Turnaround dropped from about a week to about a day.</p>
-                <p class="work-meta">Process improvement, Python, Excel</p>
-              </li>
-            </ul>
-            <p class="more-link"><a href="projects.html">Read the full project write-ups</a></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="contact-title">
-        <div class="container doc-row">
-          <h2 class="side-head" id="contact-title">Get in touch</h2>
-          <div class="doc-body">
-            <p class="closing-line">
-              Open to conversations of any kind. Email me at
-              <a href="mailto:isaiahpeebles001@gmail.com">isaiahpeebles001@gmail.com</a>.
-            </p>
+            <p class="section-intro">Open to conversations of any kind. Email is the fastest way to reach me.</p>
             <div class="actions">
-              <a class="button button-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
-              <a class="button button-secondary" href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a>
+              <button class="button button-primary copy-email" type="button" data-copy="isaiahpeebles001@gmail.com">Copy email address</button>
+              <a class="button button-secondary" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
             </div>
+            <p class="copy-status" role="status"></p>
           </div>
         </div>
       </section>
@@ -298,12 +255,6 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>Isaiah Peebles, technical writer</p>
-        <ul class="footer-links">
-          <li><a href="mailto:isaiahpeebles001@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-        </ul>
         <p class="colophon" data-colophon></p>
       </div>
     </footer>

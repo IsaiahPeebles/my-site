@@ -12,6 +12,11 @@ if (navToggle && siteNav) {
     setNavOpen(!siteNav.classList.contains("is-open"));
   });
 
+  // Links scroll within the page now, so the phone menu has to close itself
+  siteNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setNavOpen(false);
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
       setNavOpen(false);
@@ -36,57 +41,6 @@ if (copyButton && copyStatus) {
 }
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Code-to-document demos: play once when scrolled into view
-function playDemo(demo) {
-  const lines = [...demo.querySelectorAll(".line")];
-  let i = 0;
-
-  function next() {
-    if (i >= lines.length) {
-      setTimeout(() => demo.classList.add("is-done"), 300);
-      return;
-    }
-    const line = lines[i++];
-    line.classList.add("is-shown");
-
-    if (line.hasAttribute("data-type")) {
-      const full = line.textContent;
-      let n = 0;
-      line.textContent = "";
-      line.classList.add("is-typing");
-      const timer = setInterval(() => {
-        line.textContent = full.slice(0, ++n);
-        if (n >= full.length) {
-          clearInterval(timer);
-          line.classList.remove("is-typing");
-          setTimeout(next, 350);
-        }
-      }, 28);
-    } else {
-      setTimeout(next, 260);
-    }
-  }
-  next();
-}
-
-const demos = document.querySelectorAll("[data-demo]");
-
-if (demos.length && !reduceMotion && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
-        playDemo(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-
-  demos.forEach((demo) => {
-    demo.classList.add("is-armed");
-    observer.observe(demo);
-  });
-}
 
 // Nav icons: line icons that animate on hover
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -152,7 +106,7 @@ const doodles = {
     },
   },
 
-  "projects.html": {
+  "#projects": {
     art: `
       <g class="hammer" style="transform-origin: 16px 28px">
         <rect class="is-paper" x="14.5" y="13" width="3" height="15" rx="1.5" />
@@ -198,7 +152,7 @@ const doodles = {
     },
   },
 
-  "contact.html": {
+  "#contact": {
     art: `
       <path class="heart is-solid is-hidden" d="M16 20l-4.6-4.6a2.9 2.9 0 0 1 4.1-4.1l.5.5.5-.5a2.9 2.9 0 0 1 4.1 4.1z" />
       <rect class="is-paper" x="4" y="8" width="24" height="17" rx="2.5" />
@@ -250,14 +204,14 @@ const doodles = {
 };
 
 const doodleLinks = [...document.querySelectorAll(".site-nav a")].filter(
-  (link) => doodles[link.getAttribute("href")]
+  (link) => doodles[link.hash || link.getAttribute("href")]
 );
 
 if (doodleLinks.length) {
   const svgNS = "http://www.w3.org/2000/svg";
 
   doodleLinks.forEach((link) => {
-    const doodle = doodles[link.getAttribute("href")];
+    const doodle = doodles[link.hash || link.getAttribute("href")];
 
     // Split the label into letters so animations can knock them around
     const text = [...link.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
@@ -438,6 +392,102 @@ if (art3d && !reduceMotion) {
   } else {
     window.addEventListener("load", whenIdle, { once: true });
   }
+}
+
+// Contact seals in 3D: load when the section is near. The SVG badges stay if
+// motion is reduced or anything fails.
+const seals = document.querySelector(".seals");
+
+if (seals && !reduceMotion && "IntersectionObserver" in window) {
+  const near = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      import("./seals3d.js?v=2")
+        .then((mod) => mod.start(seals))
+        .catch(() => seals.querySelector(".seals-3d")?.remove());
+    },
+    { rootMargin: "600px" },
+  );
+  near.observe(seals);
+}
+
+// Contact dock: three small contact marks ride along at the bottom of the
+// window on every page. On the home page they travel out near the end of the
+// page to the full marks in the contact section and hand over to them.
+{
+  const dock = document.createElement("nav");
+  dock.className = "contact-dock";
+  dock.setAttribute("aria-label", "Contact shortcuts");
+  // Same marks and links as the contact section in index.html
+  dock.innerHTML = [
+    ["LinkedIn", "https://www.linkedin.com/in/isaiahpeebles/", "seal", "seal-mark seal-mark--sans", "in"],
+    ["Email", "mailto:isaiahpeebles001@gmail.com", "seal seal--main", "seal-mark", "IP"],
+    ["GitHub", "https://github.com/IsaiahPeebles", "seal", "seal-mark seal-mark--code", "&lt;/&gt;"],
+  ]
+    .map(
+      ([label, href, cls, markCls, mark]) =>
+        `<a class="${cls}" href="${href}" aria-label="${label}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>` +
+        `<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><text class="${markCls}" x="60" y="60">${mark}</text></svg></a>`,
+    )
+    .join("");
+  document.body.append(dock);
+  // Where the dock never leaves, the footer keeps clear of it
+  if (seals) dockToSeals(dock, seals);
+  else document.body.classList.add("has-dock");
+}
+
+function dockToSeals(dock, seals) {
+  const items = [...dock.children];
+  const targets = [...seals.querySelectorAll(".seal")];
+
+  const clamp01 = (n) => Math.min(1, Math.max(0, n));
+  const smooth = (n) => n * n * (3 - 2 * n);
+  let homes = [];
+  let queued = false;
+
+  function update() {
+    queued = false;
+    const vh = window.innerHeight;
+    const row = seals.getBoundingClientRect();
+    const toEnd = document.documentElement.scrollHeight - vh - window.scrollY;
+    // Starts as the full marks rise into the window; always done at the page end
+    let p = Math.max(clamp01((vh - row.top - row.height / 2) / (vh * 0.35)), clamp01(1 - toEnd / (vh * 0.25)));
+    if (reduceMotion) p = p > 0.5 ? 1 : 0;
+    const e = smooth(p);
+    const handover = smooth(clamp01((p - 0.75) / 0.25));
+
+    items.forEach((item, i) => {
+      const home = homes[i];
+      const to = targets[i].querySelector("svg").getBoundingClientRect();
+      const dx = to.left + to.width / 2 - (home.left + home.width / 2);
+      const dy = to.top + to.height / 2 - (home.top + home.height / 2);
+      const scale = 1 + (to.width / home.width - 1) * e;
+      item.style.transform = `translate(${dx * e}px, ${dy * e}px) scale(${scale})`;
+      item.style.opacity = 1 - handover;
+    });
+    dock.style.setProperty("--out", e);
+    dock.inert = p > 0.9;
+    seals.style.opacity = handover;
+    seals.inert = p <= 0.9;
+  }
+
+  function measure() {
+    items.forEach((item) => (item.style.transform = ""));
+    homes = items.map((item) => item.getBoundingClientRect());
+    update();
+  }
+
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  measure();
 }
 
 // Hero field: a rolling landscape of dots that swells under the pointer
