@@ -4,17 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <script>
-      document.documentElement.classList.add("js");
-      if (document.prerendering) {
-        document.documentElement.classList.add("prerendering");
-        document.addEventListener(
-          "prerenderingchange",
-          () => document.documentElement.classList.remove("prerendering"),
-          { once: true }
-        );
-      }
-    </script>
     <meta
       name="description"
       content="Isaiah Peebles is a technical writer who makes complex technical work easy to understand and builds automation that cuts documentation turnaround time."
@@ -35,11 +24,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Schibsted+Grotesk:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=39" />
-    <script defer src="js/main.js?v=28"></script>
+    <link rel="stylesheet" href="css/styles.css?v=41" />
+    <script type="module" src="js/home.js?v=1"></script>
     <link rel="expect" href="#main" blocking="render" />
     <script type="speculationrules">
       {
@@ -60,203 +49,73 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top">Isaiah Peebles</a>
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="about.html">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-          <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        </nav>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          Menu
-        </button>
-      </div>
+    <header>
+      <nav aria-label="Primary">
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </header>
+
+    <canvas id="c" aria-hidden="true"></canvas>
+    <h1 class="name wide">Isaiah Peebles</h1>
 
     <main id="main">
       <section class="hero">
-        <canvas class="hero-field" aria-hidden="true"></canvas>
-        <div class="container hero-layout">
-          <div class="hero-copy">
-          <p class="hero-role">Technical writer</p>
-
-          <h1 class="hero-title">I make technical work clear, then automate the busywork.</h1>
-
-          <div class="hero-body">
-            <p class="lead">
-              I write technical documentation and build Python tools. My public
-              work includes AMD's Zen5 Software Optimization Guide.
-            </p>
-            <div class="actions">
-              <a class="button button-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
-              <a class="button button-secondary" href="#projects">See my work</a>
-            </div>
-          </div>
-          </div>
-
-          <figure class="hero-art" aria-hidden="true">
-            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" focusable="false">
-              <circle class="art-backdrop" cx="200" cy="215" r="170" />
-              <rect class="art-doc" x="105" y="55" width="190" height="260" rx="10" />
-              <rect class="art-heading" x="128" y="82" width="96" height="10" rx="3" />
-              <g class="art-wordy">
-                <rect class="art-line art-line--wordy" style="--i: 0" x="128" y="112" width="144" height="6" rx="3" />
-                <rect class="art-line art-line--wordy" style="--i: 1" x="128" y="132" width="136" height="6" rx="3" />
-                <rect class="art-line art-line--wordy" style="--i: 2" x="128" y="152" width="148" height="6" rx="3" />
-                <rect class="art-line art-line--wordy" style="--i: 3" x="128" y="172" width="120" height="6" rx="3" />
-                <rect class="art-line art-line--wordy" style="--i: 4" x="128" y="192" width="140" height="6" rx="3" />
-                <rect class="art-line art-line--wordy" style="--i: 5" x="128" y="212" width="96" height="6" rx="3" />
-              </g>
-              <g class="art-strikes">
-                <rect class="art-strike" style="--i: 0" x="122" y="114" width="156" height="2" />
-                <rect class="art-strike" style="--i: 1" x="122" y="134" width="148" height="2" />
-                <rect class="art-strike" style="--i: 2" x="122" y="154" width="160" height="2" />
-                <rect class="art-strike" style="--i: 3" x="122" y="174" width="132" height="2" />
-                <rect class="art-strike" style="--i: 4" x="122" y="194" width="152" height="2" />
-                <rect class="art-strike" style="--i: 5" x="122" y="214" width="108" height="2" />
-              </g>
-              <g class="art-clean">
-                <rect class="art-line art-line--clean" style="--i: 0" x="128" y="112" width="112" height="6" rx="3" />
-                <rect class="art-line art-line--clean" style="--i: 1" x="128" y="132" width="84" height="6" rx="3" />
-                <rect class="art-line art-line--clean" style="--i: 2" x="128" y="152" width="100" height="6" rx="3" />
-              </g>
-              <path class="art-check" pathLength="1" d="M140 256 l12 12 l24 -26" />
-              <g class="art-gear art-gear--big">
-                <path class="gear-body" d="M324.61 73.62L333.81 74.38L333.81 81.62L324.61 82.38A25 25 0 0 1 322.49 88.93L322.49 88.93L329.48 94.94L325.22 100.80L317.34 96.01A25 25 0 0 1 311.77 100.06L311.77 100.06L313.89 109.03L307.00 111.27L303.44 102.76A25 25 0 0 1 296.56 102.76L296.56 102.76L293.00 111.27L286.11 109.03L288.23 100.06A25 25 0 0 1 282.66 96.01L282.66 96.01L274.78 100.80L270.52 94.94L277.51 88.93A25 25 0 0 1 275.39 82.38L275.39 82.38L266.19 81.62L266.19 74.38L275.39 73.62A25 25 0 0 1 277.51 67.07L277.51 67.07L270.52 61.06L274.78 55.20L282.66 59.99A25 25 0 0 1 288.23 55.94L288.23 55.94L286.11 46.97L293.00 44.73L296.56 53.24A25 25 0 0 1 303.44 53.24L303.44 53.24L307.00 44.73L313.89 46.97L311.77 55.94A25 25 0 0 1 317.34 59.99L317.34 59.99L325.22 55.20L329.48 61.06L322.49 67.07A25 25 0 0 1 324.61 73.62Z" />
-                <circle class="gear-ring" cx="300" cy="78" r="14" />
-                <circle class="gear-hole" cx="300" cy="78" r="5.5" />
-              </g>
-              <g class="art-gear art-gear--small">
-                <path class="gear-body" d="M354.69 125.16L361.82 125.34L361.82 130.66L354.69 130.84A13 13 0 0 1 352.98 134.97L352.98 134.97L357.90 140.13L354.13 143.90L348.97 138.98A13 13 0 0 1 344.84 140.69L344.84 140.69L344.66 147.82L339.34 147.82L339.16 140.69A13 13 0 0 1 335.03 138.98L335.03 138.98L329.87 143.90L326.10 140.13L331.02 134.97A13 13 0 0 1 329.31 130.84L329.31 130.84L322.18 130.66L322.18 125.34L329.31 125.16A13 13 0 0 1 331.02 121.03L331.02 121.03L326.10 115.87L329.87 112.10L335.03 117.02A13 13 0 0 1 339.16 115.31L339.16 115.31L339.34 108.18L344.66 108.18L344.84 115.31A13 13 0 0 1 348.97 117.02L348.97 117.02L354.13 112.10L357.90 115.87L352.98 121.03A13 13 0 0 1 354.69 125.16Z" />
-                <circle class="gear-ring gear-ring--small" cx="342" cy="128" r="7.5" />
-                <circle class="gear-hole" cx="342" cy="128" r="3" />
-              </g>
-              <g class="art-arm" transform="translate(76 72) scale(0.82)">
-                <rect class="arm-shape" x="296" y="350" width="88" height="24" rx="5" />
-                <line class="arm-detail" x1="356" y1="362" x2="372" y2="362" />
-                <g class="arm-upper">
-                  <line class="arm-segment" x1="340" y1="350" x2="356" y2="240" />
-                  <line class="arm-joints" x1="340" y1="350" x2="356" y2="240" />
-                  <g class="arm-fore">
-                    <line class="arm-segment" x1="356" y1="240" x2="252" y2="222" />
-                    <line class="arm-joints" x1="356" y1="240" x2="252" y2="222" />
-                    <g transform="translate(252 222) rotate(9.8)">
-                      <path class="arm-tool" d="M-8 -15 V15 M-8 -15 L-26 -22 L-42 -9 M-8 15 L-26 22 L-42 9" />
-                      <rect class="arm-joint" x="-6" y="-10" width="16" height="20" rx="2" />
-                    </g>
-                    <circle class="arm-joint" cx="356" cy="240" r="12" />
-                    <circle class="arm-pin" cx="356" cy="240" r="4" />
-                  </g>
-                </g>
-                <circle class="arm-joint" cx="340" cy="350" r="13" />
-                <circle class="arm-pin" cx="340" cy="350" r="4.5" />
-              </g>
-            </svg>
-            <canvas class="hero-art-3d"></canvas>
-          </figure>
-        </div>
+        <p>Making technical work clear while automating the busywork.</p>
       </section>
 
-      <div class="pane-content">
-
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="container">
-          <h2 class="side-head board-head" id="projects-title">Projects</h2>
-          <ul class="board">
-            <li class="pin">
-              <a href="open-library-docs.html">
-                <span class="pin-label">Project 1: <b>Docs as code</b></span>
-                <span class="pin-frame"><img src="assets/projects/open-library-docs-site.jpg" alt="" width="1442" height="840" /></span>
-                <span class="pin-caption">
-                  <strong class="pin-title">Open Library docs site</strong>
-                  <span class="pin-line">A tested docs site for a public API with scattered docs</span>
-                  <span class="pin-tags"><span>MkDocs</span><span>OpenAPI</span><span>Vale</span></span>
-                </span>
-              </a>
+      <!-- The id stays "projects" so old links keep working -->
+      <section class="work" id="projects" aria-label="Work">
+        <div class="pin">
+          <ul>
+            <li>
+              <h2 class="wide"><button type="button">Open Library docs</button></h2>
+              <div class="more">
+                <div>
+                  <p>A docs site for a free public API whose instructions were scattered. Every code sample was run against the real thing.</p>
+                  <a href="open-library-docs.html" aria-label="Read about it: Open Library docs">Read about it</a>
+                </div>
+              </div>
             </li>
-            <li class="pin">
-              <a href="amd-zen5.html">
-                <span class="pin-label">Project 2: <b>Published docs</b></span>
-                <span class="pin-frame"><img src="assets/projects/amd-zen5.jpg" alt="" width="1442" height="840" /></span>
-                <span class="pin-caption">
-                  <strong class="pin-title">AMD Zen5 optimization guide</strong>
-                  <span class="pin-line">A public guide for developers tuning software for Zen5</span>
-                  <span class="pin-tags"><span>Editing</span><span>Content architecture</span></span>
-                </span>
-              </a>
+            <li>
+              <h2 class="wide"><button type="button">AMD Zen5 guide</button></h2>
+              <div class="more">
+                <div>
+                  <p>The public guide developers use to make software run faster on Zen5. I worked on how it was organized and formatted.</p>
+                  <a href="amd-zen5.html" aria-label="Read about it: AMD Zen5 guide">Read about it</a>
+                </div>
+              </div>
             </li>
-            <li class="pin">
-              <a href="docs-metrics.html">
-                <span class="pin-label">Project 3: <b>Data</b></span>
-                <span class="pin-frame"><img src="assets/projects/mdn-docs-metrics-dashboard.jpg" alt="" width="1442" height="840" /></span>
-                <span class="pin-caption">
-                  <strong class="pin-title">Docs metrics dashboard</strong>
-                  <span class="pin-line">Six tested metrics on how MDN's docs work moves</span>
-                  <span class="pin-tags"><span>Python</span><span>SQLite</span><span>Streamlit</span></span>
-                </span>
-              </a>
+            <li>
+              <h2 class="wide"><button type="button">Docs dashboard</button></h2>
+              <div class="more">
+                <div>
+                  <p>Six ways to measure whether MDN’s documentation is keeping up, each one a tested query.</p>
+                  <a href="docs-metrics.html" aria-label="Read about it: Docs dashboard">Read about it</a>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
       </section>
 
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <div class="container">
-          <h2 class="side-head board-head" id="contact-title">Contact</h2>
-          <div class="contact-stage">
-          <ul class="seals">
-            <li>
-              <a class="seal" href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">
-                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                  <text class="seal-mark seal-mark--sans" x="60" y="60">in</text>
-                </svg>
-                <span class="seal-label">LinkedIn</span>
-              </a>
-            </li>
-            <li>
-              <a class="seal seal--main" href="mailto:isaiahpeebles001@gmail.com">
-                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                  <text class="seal-mark" x="60" y="60">IP</text>
-                </svg>
-                <span class="seal-label">Email</span>
-              </a>
-            </li>
-            <li>
-              <a class="seal" href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">
-                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                  <text class="seal-mark seal-mark--code" x="60" y="60">&lt;/&gt;</text>
-                </svg>
-                <span class="seal-label">GitHub</span>
-              </a>
-            </li>
-          </ul>
-            <p class="email-line">
-              <a href="mailto:isaiahpeebles001@gmail.com">isaiahpeebles001@gmail.com</a>
-            </p>
-            <p class="section-intro">Open to conversations of any kind. Email is the fastest way to reach me.</p>
-            <div class="actions">
-              <button class="button button-primary copy-email" type="button" data-copy="isaiahpeebles001@gmail.com">Copy email address</button>
-              <a class="button button-secondary" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-            </div>
-            <p class="copy-status" role="status"></p>
-          </div>
+      <section class="end" id="about" aria-label="About">
+        <div>
+          <p>I’m a technical writer who also builds the tools around the writing. I studied technical writing and user experience at the University of Texas at El Paso.</p>
+          <p>Outside of work I’m probably with my two dogs, or just outside.</p>
+          <p><a href="about.html">More about me</a></p>
         </div>
       </section>
-      </div>
+
+      <section class="end" id="contact" aria-label="Contact">
+        <a class="email wide" href="mailto:isaiahpeebles001@gmail.com">isaiahpeebles001@gmail.com</a>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>Isaiah Peebles, technical writer</p>
-        <p class="colophon" data-colophon></p>
-      </div>
-    </footer>
   </body>
 </html>

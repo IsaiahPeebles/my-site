@@ -1,23 +1,14 @@
 /* ---------- Tokens ---------- */
-/* Black background, white type */
+/* Black and white only. The demos are the only color on the site. */
 :root {
-  --bg: #000000;
-  --text: #ffffff;
-  --muted: #a8a8a8;
-  --rule: #2a2a2a;
-  --wash: #141414;
-  --accent: #ffe14d; /* highlighter yellow: label chips, tags and the contact seals */
+  --bg: #000;
+  --text: #fff;
+  --soft: #a3a3a3;
+  --dim: #767676; /* projects not on stage; the darkest grey that still passes AA on black */
+  --g: clamp(1rem, 2.4vw, 2.25rem);
+  --big: clamp(1.6rem, 3.1vw, 3.8rem);
 
   color-scheme: dark;
-
-  --serif: "Literata", Georgia, "Times New Roman", serif;
-  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --container: 84rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --side: 12rem;
-  --measure: 40rem;
-  --radius: 6px;
 }
 
 /* ---------- Base ---------- */
@@ -28,1033 +19,344 @@
 }
 
 html {
+  background: var(--bg);
+  color: var(--text);
   -webkit-text-size-adjust: 100%;
-  /* 16px on laptops; grows on bigger screens, limited by both width and
-     height so ultrawide monitors don't get oversized text (max 22px) */
-  font-size: clamp(100%, min(62.5% + 0.42vw, 1.7vh), 137.5%);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  line-height: 1.65;
-  font-optical-sizing: auto;
+  overflow-x: clip;
+  font: 400 1rem/1.5 "Schibsted Grotesk", system-ui, sans-serif;
 }
 
 h1,
 h2,
-h3 {
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
 }
 
-p,
-li,
-dd {
-  text-wrap: pretty;
+ul {
+  list-style: none;
 }
 
 a {
-  color: var(--text);
+  color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 :focus-visible {
   outline: 2px solid var(--text);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline-offset: 5px;
 }
 
-button {
-  font: inherit;
+/* The one display style: wide, heavy Archivo */
+.wide {
+  font-family: Archivo, sans-serif;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .skip-link {
-  position: absolute;
-  left: 1rem;
+  position: fixed;
   top: -4rem;
-  z-index: 100;
+  left: 1rem;
+  z-index: 10;
   padding: 0.6rem 1rem;
-  border-radius: var(--radius);
   background: var(--text);
   color: var(--bg);
-  font-family: var(--sans);
 }
 
 .skip-link:focus {
   top: 1rem;
 }
 
-.container {
-  width: min(100% - 2 * var(--gutter), var(--container));
-  margin-inline: auto;
-}
-
 /* ---------- Header ---------- */
-.header-inner {
-  position: relative;
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.5rem;
-}
-
-/* Brand sits in the middle: links on the left, resume on the right */
-.brand {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--text);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-/* Letters split by main.js for the decode effect */
-.brand-letter {
-  display: inline-flex;
-  justify-content: center;
-}
-
-.brand-letter.is-scrambled {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-weight: 500;
-}
-
-.site-nav {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 1.75rem;
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-}
-
-.site-nav a {
-  padding-block: 0.25rem;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.site-nav a:hover {
-  color: var(--text);
-}
-
-.site-nav .nav-resume {
-  margin-left: auto;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--text);
-  border-radius: var(--radius);
-  color: var(--text);
-}
-
-.site-nav .nav-resume:hover {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.nav-toggle {
-  display: none;
-  margin-left: auto;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--text);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-
-/* ---------- Nav doodles ---------- */
-/* Line icons added by main.js; they animate on hover */
-.site-nav .has-doodle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-}
-
-.doodle {
-  flex: none;
-  width: 1.45em;
-  height: 1.45em;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.doodle * {
-  transform-box: view-box;
-}
-
-.doodle .is-solid {
-  fill: currentColor;
-  stroke: none;
-}
-
-/* Covers whatever is tucked behind it, like the envelope's heart */
-.doodle .is-paper {
-  fill: var(--bg);
-}
-
-.site-nav .nav-resume:hover .is-paper {
-  fill: var(--text);
-}
-
-.doodle .is-hidden {
-  opacity: 0;
-}
-
-/* About's eyebrows go up and stay up while the link is hovered */
-@media (prefers-reduced-motion: no-preference) {
-  .doodle .brows {
-    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
-  }
-
-  .has-doodle:hover .brows,
-  .has-doodle:focus-visible .brows {
-    transform: translateY(-2.5px);
-  }
-}
-
-.doodle-draw {
-  stroke-dasharray: 1;
-}
-
-.doodle-label {
-  white-space: nowrap;
-}
-
-.doodle-label > span {
-  display: inline-block;
-}
-
-/* Brand sits between the links; drop the icons where they would crowd it */
-@media (min-width: 721px) and (max-width: 940px) {
-  .doodle {
-    display: none;
-  }
-}
-
-/* ---------- Buttons ---------- */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.875rem;
-  padding: 0.7rem 1.15rem;
-  border: 1px solid var(--text);
-  border-radius: var(--radius);
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.button-primary {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.button-primary:hover {
-  border-color: var(--muted);
-  background: var(--muted);
-}
-
-.button-secondary {
-  background: var(--bg);
-  color: var(--text);
-}
-
-.button-secondary:hover {
-  background: var(--wash);
-}
-
-/* ---------- Hero ---------- */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  /* Fill the first screen below the header; the rest waits for a scroll */
-  min-height: calc(100svh - 4.5rem);
-  padding-block: clamp(2.5rem, 7vh, 6rem) clamp(5.5rem, 12vh, 7rem);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Sections rise in as they scroll into view */
-  @supports (animation-timeline: view()) {
-    .pane-content .section {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(2.5rem); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Particle terrain behind the hero (drawn by main.js) */
-.hero-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  /* The waves dissolve into the page instead of stopping at the hero's edge */
-  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent);
-  mask-image: linear-gradient(to bottom, #000 76%, transparent);
-}
-
-/* No rule under the hero either: the fade is the boundary */
-.hero + .pane-content > .section:first-child {
-  border-top: 0;
-}
-
-.hero-role {
-  margin: 0 0 1.75rem;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-}
-
-.hero-title {
-  max-width: 22ch;
-  margin: 0;
-  font-size: clamp(2.5rem, 4.6vw, 5.25rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-}
-
-.hero-body {
-  margin-top: 2.25rem;
-}
-
-.lead {
-  max-width: var(--measure);
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
-  line-height: 1.6;
-}
-
-/* ---------- Hero illustration ----------
-   Default (and reduced-motion) state is the finished edit: clean lines and
-   a checkmark. The loop below only runs when motion is allowed. */
-.hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  column-gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-}
-
-.hero-art {
-  position: relative;
-  margin: 0;
-}
-
-/* A soft pool of black behind the drawing so the grid stays quiet there */
-.hero-art::before {
-  position: absolute;
-  inset: -20%;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--bg) 60%, transparent);
-  content: "";
-}
-
-.hero-art svg {
-  display: block;
-  width: 100%;
-  max-width: 30rem;
-  height: auto;
-  margin-left: auto;
-}
-
-.art-backdrop {
-  fill: var(--wash);
-}
-
-.art-doc,
-.arm-shape,
-.arm-joint {
-  fill: var(--bg);
-  stroke: var(--text);
-  stroke-width: 2.5;
-}
-
-.art-heading,
-.art-line--clean,
-.art-strike,
-.arm-pin {
-  fill: var(--text);
-}
-
-.art-line--wordy {
-  fill: var(--muted);
-}
-
-.art-wordy,
-.art-strikes {
-  opacity: 0;
-}
-
-.art-check {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.arm-segment,
-.arm-joints,
-.arm-tool,
-.arm-detail {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.arm-segment {
-  stroke: var(--text);
-  stroke-width: 15;
-}
-
-/* Dark notches give the arm its segmented, mechanical look */
-.arm-joints {
-  stroke: var(--bg);
-  stroke-width: 5;
-  stroke-dasharray: 5 9;
-  stroke-linecap: butt;
-}
-
-.arm-tool,
-.arm-detail {
-  stroke: var(--text);
-  stroke-width: 4;
-}
-
-.arm-tool {
-  stroke-linejoin: round;
-}
-
-/* Solid gears with a ring and center hole */
-.gear-body {
-  fill: var(--text);
-}
-
-.gear-hole {
-  fill: var(--bg);
-}
-
-.gear-ring {
-  fill: none;
-  stroke: var(--bg);
-  stroke-width: 4;
-}
-
-.gear-ring--small {
-  stroke-width: 2.5;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .art-wordy,
-  .art-strikes {
-    opacity: 1;
-  }
-
-  .art-gear,
-  .art-strike,
-  .art-line--clean {
-    transform-box: fill-box;
-  }
-
-  .art-gear {
-    transform-origin: center;
-  }
-
-  /* The arm hovers, then swings down to stamp the checkmark */
-  .arm-upper,
-  .arm-fore {
-    transform-box: view-box;
-  }
-
-  .arm-upper {
-    transform-origin: 340px 350px;
-    animation: arm-sway 9s ease-in-out infinite;
-  }
-
-  .arm-fore {
-    transform-origin: 356px 240px;
-    animation: arm-stamp 9s ease-in-out infinite;
-  }
-
-  .art-strike,
-  .art-line--clean {
-    transform-origin: left center;
-  }
-
-  .art-gear--big {
-    animation: spin 10s linear infinite;
-  }
-
-  .art-gear--small {
-    animation: spin 6.5s linear infinite reverse;
-  }
-
-  .art-line--wordy {
-    animation: wordy 9s ease-in-out calc(var(--i) * 0.25s) infinite both;
-  }
-
-  .art-strike {
-    animation: strike 9s ease-in-out calc(var(--i) * 0.25s) infinite both;
-  }
-
-  .art-line--clean {
-    animation: clean 9s ease-out calc(var(--i) * 0.2s) infinite both;
-  }
-
-  .art-check {
-    stroke-dasharray: 1;
-    animation: check 9s ease-out infinite both;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes arm-sway {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-3deg);
-  }
-  45% {
-    transform: rotate(2deg);
-  }
-  66%, 80% {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes arm-stamp {
-  0%, 60% {
-    transform: rotate(16deg);
-  }
-  68%, 80% {
-    transform: rotate(0deg);
-  }
-  90%, 100% {
-    transform: rotate(16deg);
-  }
-}
-
-@keyframes wordy {
-  0%, 52% {
-    opacity: 1;
-  }
-  58%, 94% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes strike {
-  0%, 12% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-  20%, 52% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  58%, 100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes clean {
-  0%, 58% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-  66%, 92% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  97%, 100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes check {
-  0%, 70% {
-    opacity: 1;
-    stroke-dashoffset: 1;
-  }
-  76%, 92% {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-  97%, 100% {
-    opacity: 0;
-    stroke-dashoffset: 0;
-  }
-}
-
-/* WebGL version of the drawing (js/hero3d.js). Sized and placed over the
-   SVG by script; the SVG hides only once the first 3D frame is drawn. */
-.hero-art-3d {
-  position: absolute;
-  display: block;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s ease;
-}
-
-.hero-art.is-3d .hero-art-3d {
-  opacity: 1;
-}
-
-.hero-art.is-3d svg {
-  visibility: hidden;
-}
-
-@media (max-width: 960px) {
-  .hero-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-art svg {
-    max-width: 18rem;
-    margin: 2.5rem 0 0;
-  }
-}
-
-/* Hold the headline edit until a prerendered page is actually shown */
-.prerendering .hero * {
-  animation-play-state: paused;
-}
-
-/* ---------- Page transitions ---------- */
-@view-transition {
-  navigation: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
-
-/* The header stays put while the page content changes underneath it */
-.site-header {
-  /* Stays in reach: the whole site is one page, and the nav scrolls within it.
-     The z-index also keeps the mobile menu above the hero's own layer. */
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
+  justify-content: flex-end;
+  padding: 1.1rem var(--g) 1.6rem;
+  /* Text scrolling up fades out before it reaches the menu */
+  background: linear-gradient(var(--bg) 65%, transparent);
   view-transition-name: site-header;
 }
 
-::view-transition-old(root) {
-  animation: page-out 0.15s ease-in both;
-}
-
-::view-transition-new(root) {
-  animation: page-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-/* ---------- Document layout: side heads + body ---------- */
-.section {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  border-top: 1px solid var(--rule);
-}
-
-.doc-row {
-  display: grid;
-  grid-template-columns: var(--side) minmax(0, 1fr);
-  column-gap: clamp(2rem, 5vw, 4rem);
-}
-
-.side-head {
-  margin: 0;
-  padding-top: 0.3rem;
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-
-.doc-body {
-  grid-column: 2;
-  max-width: var(--measure);
-}
-
-.doc-body--wide {
-  max-width: 48rem;
-}
-
-.doc-body > :first-child {
-  margin-top: 0;
-}
-
-.section-intro {
-  margin: 0 0 1.5rem;
-  color: var(--muted);
-}
-
-.more-link {
-  margin: 1.5rem 0 0;
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-/* ---------- Project board ----------
-   Cards pinned at slight angles on a dotted mat. Each card: a label chip,
-   a framed preview, and a caption that overlaps the frame. */
-.board {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.75rem, 3vw, 3rem);
-  margin: 0;
-  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 4vw, 3.25rem) clamp(2.5rem, 5vw, 4rem);
-  list-style: none;
-  border: 1px solid var(--rule);
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 0 / 1.5rem 1.5rem,
-    var(--wash);
-}
-
-.pin:nth-child(3n + 1) {
-  rotate: -1.5deg;
-}
-
-.pin:nth-child(3n + 2) {
-  margin-top: 3rem;
-  rotate: 1.2deg;
-}
-
-.pin:nth-child(3n) {
-  margin-top: 1.25rem;
-  rotate: -0.6deg;
-}
-
-.pin a {
-  position: relative;
-  display: block;
-  color: var(--text);
+header a {
   text-decoration: none;
 }
 
-.pin-label {
+header a:hover,
+header a[aria-current] {
+  text-decoration: underline;
+}
+
+nav {
   position: absolute;
-  top: -0.9rem;
-  left: -0.5rem;
+  left: 50%;
+  display: flex;
+  gap: 1.75rem;
+  translate: -50%;
+}
+
+/* The name in the corner. On the home page it starts huge and js/stage.js
+   shrinks it to this same size and place. */
+.brand {
+  position: absolute;
+  top: 21px;
+  left: var(--g);
+  font-size: 19px;
+  line-height: 0.9;
+  white-space: nowrap;
+  view-transition-name: name;
+}
+
+.name {
+  position: fixed;
+  top: 0;
+  left: var(--g);
+  z-index: 5;
+  font-size: calc((100vw - 2 * var(--g) - 15px) / 8.4);
+  line-height: 0.9;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(76px);
+  transform-origin: 0 0;
+  view-transition-name: name;
+}
+
+/* ---------- Home ---------- */
+#c {
+  position: fixed;
+  inset: 0;
   z-index: 1;
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--bg);
-  font-family: var(--sans);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  rotate: -3deg;
-}
-
-.pin-frame {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1442 / 840;
-  overflow: hidden;
-  border: 1px solid var(--text);
-  border-radius: 8px;
-  background: var(--bg);
-}
-
-.pin-frame img {
-  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  pointer-events: none;
 }
 
-/* Projects with no screenshot show one line that sums them up */
-.pin-frame--text {
-  padding: 1rem;
-  font-size: clamp(1.125rem, 1.9vw, 1.625rem);
-  font-style: italic;
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  height: 100svh;
+  padding: 0 var(--g);
+}
+
+.hero p {
+  max-width: 22ch;
+  padding-top: calc(6.9rem + 11.5vw);
+  font-size: clamp(1.25rem, 1.9vw, 2.1rem);
   line-height: 1.25;
-  text-align: center;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.pin-frame code {
-  font-size: 0.7em;
-  font-style: normal;
+/* Tall on purpose: scrolling through it moves from project to project */
+.work {
+  height: 355vh;
 }
 
-.pin-caption {
-  position: relative;
-  display: block;
-  margin: -0.6rem -0.5rem 0 0.75rem;
-  padding: 0.75rem 1rem 0.9rem;
-  border: 1px solid var(--text);
-  border-radius: 8px;
-  background: var(--bg);
-  rotate: 1.5deg;
-}
-
-.pin-title {
-  display: block;
-  font-size: 1.25rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.pin-line {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-
-.pin-tags {
+.pin {
+  position: sticky;
+  top: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.65rem;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding: 0 var(--g);
 }
 
-.pin-tags span {
-  padding: 0.1rem 0.55rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--accent);
+.pin h2 {
+  font-size: var(--big);
 }
 
-.pin a:hover .pin-title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+.pin button {
+  padding: 0.32em 0;
+  color: var(--dim);
+  transition: color 0.3s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .pin {
-    transition: rotate 0.25s ease, translate 0.25s ease;
-  }
-
-  .pin:hover,
-  .pin:focus-within {
-    rotate: 0deg;
-    translate: 0 -4px;
-  }
-}
-
-.board-head {
-  margin-bottom: 1.5rem;
-}
-
-/* The board uses the full width beside the side head */
-.doc-body--board {
-  max-width: none;
-}
-
-@media (max-width: 1100px) {
-  .board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pin:nth-child(n) {
-    margin-top: 0;
-  }
-
-  .pin:nth-child(even) {
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .board {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pin:nth-child(n) {
-    margin-top: 0;
-  }
-}
-
-.closing-line {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-  line-height: 1.45;
-}
-
-/* ---------- Lists ---------- */
-.plain-list {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.plain-list li + li {
-  margin-top: 0.5rem;
-}
-
-.plain-list li::marker {
+.pin button:hover,
+.pin button[aria-expanded="true"] {
   color: var(--text);
 }
 
-.skill-list {
-  margin: 0;
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: min(27rem, 38vw); /* stays clear of the demo on tablets */
+  transition: grid-template-rows 0.45s;
 }
 
-.skill-list div + div {
+.more > div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.45s;
+}
+
+.on .more {
+  grid-template-rows: 1fr;
+}
+
+.on .more > div {
+  visibility: visible;
+}
+
+.more p {
+  padding: 0.1rem 0 0.4rem;
+}
+
+.more a {
+  display: inline-block;
+  margin: 0 0 1rem;
+}
+
+/* The box clips, so its link's focus ring has to sit close */
+.more a:focus-visible {
+  outline-offset: -2px;
+}
+
+.end {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  min-height: 100svh;
+  padding: 24vh var(--g) 0;
+}
+
+.end div {
+  grid-column: 2;
+  max-width: 27rem;
+}
+
+.end p + p {
+  margin-top: 1.2em;
+}
+
+#contact {
+  min-height: 70svh;
+}
+
+.email {
+  grid-column: 1 / -1;
+  font-size: clamp(1.1rem, 3vw, 3rem);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.5rem 1.5rem;
   margin-top: 1.25rem;
 }
 
-.skill-list dt,
-.project-facts dt,
-.side-notes dt {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  font-weight: 600;
+/* ---------- Project pages and About ---------- */
+.page {
+  padding: 9rem var(--g) 0;
 }
 
-.skill-list dd,
-.project-facts dd {
-  margin: 0.2rem 0 0;
+.page h1 {
+  max-width: 17ch;
+  margin-bottom: clamp(2.5rem, 7vh, 5rem);
+  font-size: clamp(1.9rem, 5.4vw, 6rem);
+  text-wrap: balance;
 }
 
-.edu-degree {
-  margin: 0;
-  font-size: 1.3125rem;
-  font-weight: 600;
-  line-height: 1.35;
+.page h2 {
+  font-size: var(--big);
 }
 
-.edu-school {
-  margin: 0.35rem 0 0;
-  color: var(--muted);
+.back {
+  margin-bottom: 1.25rem;
 }
 
-/* ---------- Projects ---------- */
-/* Anchored sections stop below the sticky header */
-.section {
-  scroll-margin-top: 4.5rem;
+/* Heading or details on the left, reading text on the right */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: clamp(5rem, 15vh, 10rem);
 }
 
-.project h1 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.row > div {
+  grid-column: 2;
+  max-width: 34rem;
 }
 
-.project-facts {
-  margin: 0;
+.film + .row,
+.go + .row,
+h1 + .row {
+  margin-top: clamp(2.5rem, 7vh, 5rem);
 }
 
-/* Projects with a video: the video uses the full content width, the text keeps its measure. */
-.project .doc-body:has(.project-media) {
-  max-width: none;
+.row p + p {
+  margin-top: 1.2em;
 }
 
-.project .doc-body:has(.project-media) > :not(.project-media) {
-  max-width: var(--measure);
+dt,
+figcaption,
+.soft {
+  color: var(--soft);
 }
 
-.project-media {
-  margin: 0 0 1.75rem;
-  max-width: 1442px; /* native recording width: never upscale */
+dl div + div,
+.notes dd + dt,
+.row dl + dl {
+  margin-top: 1.4rem;
 }
 
-.project-media video,
-.project-media img {
+.film video,
+.page img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1442 / 840;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: #000;
 }
 
-/* Captioned screenshots on a project page, side by side where there is room */
-.shots {
+.film {
+  max-width: 1442px; /* native recording width: never upscale */
+}
+
+.go {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.cover {
+  max-width: 34rem;
+}
+
+.row > .shots {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.75rem 1.5rem;
-}
-
-.shots .project-media {
-  margin: 0;
+  grid-template-columns: 1fr 1fr;
+  grid-column: 1 / -1;
+  max-width: none;
+  gap: 2.5rem 1.5rem;
 }
 
 /* Screenshots differ in height; crop to one shape from the top */
@@ -1064,359 +366,137 @@ button {
   object-position: top;
 }
 
-.project-media figcaption {
+figcaption {
+  max-width: 34rem;
   margin-top: 0.6rem;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  line-height: 1.5;
 }
 
-/* A still image (a document cover) stays at reading width */
-.project-media--still {
-  max-width: var(--measure);
-}
-
-.back-link {
-  margin: 0 0 1.5rem;
-}
-
-.project-facts div + div {
-  margin-top: 1.25rem;
-}
-
-.side-notes {
-  padding-top: 0.6rem;
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.side-notes dl {
-  margin: 0;
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--rule);
-}
-
-.side-notes dd {
-  margin: 0.15rem 0 0;
-}
-
-.side-notes dd + dt {
-  margin-top: 1rem;
-}
-
-.side-notes del,
-.side-notes ins {
-  display: block;
-}
-
-/* ---------- Contact ---------- */
-.email-line {
-  margin: 2rem 0 0;
-  font-size: clamp(1.5rem, 4.5vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  overflow-wrap: anywhere;
-}
-
-/* Contact: three marks (in, IP, </>) with a label under each, then the address */
-/* The 3D canvas overhangs its row; without this a phone scrolls sideways */
-#contact {
-  overflow-x: clip;
-}
-
-.contact-stage {
-  padding-block: clamp(1rem, 4vw, 3rem);
-  text-align: center;
-}
-
-.contact-stage .email-line {
-  margin-top: 0;
-}
-
-.contact-stage .section-intro {
-  margin: 1rem 0 0;
-}
-
-.contact-stage .actions {
-  justify-content: center;
-  margin-top: 1.75rem;
-}
-
-.contact-stage .copy-status {
-  min-height: 1.4em;
+.dashes li {
   margin-top: 0.75rem;
 }
 
-.seals {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(0.75rem, 4vw, 3rem);
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-  padding: 0;
-  list-style: none;
+.dashes li:first-child {
+  margin-top: 0;
 }
 
-.seal {
-  display: block;
-  width: clamp(5.5rem, 24vw, 10.5rem);
-  color: var(--text);
+.next {
+  margin-top: clamp(6rem, 20vh, 12rem);
+}
+
+.next a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: clamp(1.9rem, 5.4vw, 6rem);
   text-decoration: none;
 }
 
-.seal--main {
-  width: clamp(7rem, 32vw, 14rem);
-  color: var(--accent);
+.next a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
 }
 
-.seal svg {
-  display: block;
-  width: 100%;
-  height: auto;
+footer {
+  padding: clamp(5rem, 15vh, 9rem) var(--g) 2rem;
 }
 
-.seal-mark {
-  fill: currentColor;
-  font-family: var(--serif);
-  font-size: 68px;
-  font-weight: 600;
-  text-anchor: middle;
-  dominant-baseline: central;
+/* ---------- Page changes ---------- */
+/* The name glides between its home size and the corner */
+@view-transition {
+  navigation: auto;
 }
 
-.seal-mark--sans {
-  font-family: var(--sans);
-  font-size: 72px;
-  font-weight: 700;
-}
-
-.seal-mark--code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 46px;
-}
-
-.seal-label {
-  position: relative;
-  display: block;
-  margin-top: -1.25rem; /* the mark's square box has empty space below the letters */
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.seal:hover .seal-label,
-.seal:focus-visible .seal-label {
-  color: var(--text);
-}
-
-/* WebGL marks (js/seals3d.js) drawn over the flat ones; the SVGs hide only
-   once the first 3D frame is up. The canvas overhangs so a swivel is never cut. */
-.seals-3d {
-  position: absolute;
-  inset: -2rem;
-  width: calc(100% + 4rem);
-  height: calc(100% + 4rem);
-  pointer-events: none;
-}
-
-.seals.is-3d .seal svg {
-  visibility: hidden;
-}
-
-/* Contact dock (built by js/main.js): small copies of the marks fixed to the
-   bottom of the window. Script moves each one out to its full-size mark near
-   the end of the page; --out runs 0 to 1 over that trip. */
-.contact-dock {
-  --out: 0;
-  position: fixed;
-  bottom: 1rem;
-  left: 50%;
-  z-index: 50;
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.25rem 1rem;
-  translate: -50% 0;
-}
-
-.contact-dock::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--text);
-  border-radius: 999px;
-  background: var(--bg);
-  opacity: calc(1 - var(--out) * 3);
-}
-
-.contact-dock .seal {
-  position: relative;
-  width: 2.75rem;
-  will-change: transform;
-}
-
-/* Room for the dock at the very end of a page */
-.has-dock .site-footer {
-  padding-bottom: 5rem;
-}
-
-@media print {
-  .contact-dock {
-    display: none;
-  }
-}
-
-/* Breathing: a slow swell while the pointer rests on a contact link */
-@media (prefers-reduced-motion: no-preference) {
-  .contact-stage .email-line a {
-    display: inline-block;
+/* ---------- Phones ---------- */
+@media (max-width: 44rem) {
+  nav {
+    top: 3.1rem;
+    left: var(--g);
+    gap: 1.25rem;
+    translate: none;
   }
 
-  .contact-stage .email-line a:hover,
-  .contact-stage .button:hover,
-  .seal:hover svg {
-    animation: breathe 2.1s ease-in-out infinite;
+  header {
+    padding-bottom: 4.2rem;
+    pointer-events: none; /* its faded edge covers part of the page */
   }
-}
 
-@keyframes breathe {
-  50% {
-    scale: 1.045;
+  header a {
+    pointer-events: auto;
   }
-}
 
-.copy-status {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-}
+  .name {
+    transform: translateY(104px);
+  }
 
-/* ---------- Colophon ---------- */
-.colophon {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--muted);
-}
+  .hero p {
+    padding-top: calc(7.4rem + 11.5vw);
+  }
 
-.colophon:empty {
-  display: none;
-}
+  .pin {
+    justify-content: flex-end;
+    padding-bottom: 7vh;
+  }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  padding-block: 2rem 2.5rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-}
+  .more {
+    max-width: 27rem;
+  }
 
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.footer-inner p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-links a {
-  color: var(--text);
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 860px) {
-  .doc-row {
+  .end,
+  .row,
+  .row > .shots {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .doc-body {
+  .end div,
+  .row > div {
     grid-column: 1;
   }
 
-  .side-head {
-    margin-bottom: 1rem;
-    padding-top: 0;
-  }
-
-  /* On projects, details follow the write-up */
-  .side-notes {
-    order: 2;
-    margin-top: 1.5rem;
-    padding-top: 0;
+  /* The write-up first, then the small details */
+  .row > .notes {
+    order: 1;
   }
 }
 
-@media (max-width: 720px) {
-  .js .nav-toggle {
-    display: inline-block;
+/* Menu links glide to their section */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Less motion, or no scripts ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .more,
+  .more > div,
+  .pin button {
+    transition: none;
   }
 
-  .js .site-nav {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media (scripting: none) {
+  .name {
     position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 20;
-    display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    padding: 0.75rem 0 1rem;
-    border-bottom: 1px solid var(--rule);
-    background: var(--bg);
   }
 
-  .js .site-nav.is-open {
-    display: flex;
+  .work,
+  .pin {
+    height: auto;
   }
 
-  .js .site-nav .nav-resume {
-    margin-top: 0.5rem;
-    margin-left: 0;
-  }
-
-  .site-nav {
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-  }
-
-  .header-inner {
-    flex-wrap: wrap;
-  }
-
-  /* Without JS the links stay in the header, so the brand goes back in flow */
-  html:not(.js) .brand {
+  .pin {
     position: static;
-    transform: none;
-  }
-}
-
-/* ---------- Wide screens ---------- */
-@media (min-width: 2200px) {
-  :root {
-    --gutter: 4rem;
   }
 
-  .site-header .container {
-    width: auto;
-    margin-inline: var(--gutter);
+  .more {
+    grid-template-rows: 1fr;
+  }
+
+  .more > div {
+    visibility: visible;
   }
 }

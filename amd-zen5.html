@@ -4,17 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <script>
-      document.documentElement.classList.add("js");
-      if (document.prerendering) {
-        document.documentElement.classList.add("prerendering");
-        document.addEventListener(
-          "prerenderingchange",
-          () => document.documentElement.classList.remove("prerendering"),
-          { once: true }
-        );
-      }
-    </script>
     <meta
       name="description"
       content="Editorial work on AMD's published Software Optimization Guide for the Zen5 microarchitecture."
@@ -35,11 +24,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Schibsted+Grotesk:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Schibsted+Grotesk:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=39" />
-    <script defer src="js/main.js?v=28"></script>
+    <link rel="stylesheet" href="css/styles.css?v=41" />
     <link rel="expect" href="#main" blocking="render" />
     <script type="speculationrules">
       {
@@ -60,46 +48,26 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">Isaiah Peebles</a>
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="about.html">About</a>
-          <a href="index.html#projects">Projects</a>
-          <a href="index.html#contact">Contact</a>
-          <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        </nav>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          Menu
-        </button>
-      </div>
+    <header>
+      <a class="brand wide" href="index.html">Isaiah Peebles</a>
+      <nav aria-label="Primary">
+        <a href="index.html#projects">Work</a>
+        <a href="about.html">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </header>
 
-    <main id="main">
-      <article class="section project" id="amd-zen5" aria-labelledby="p2-title">
-        <div class="container doc-row">
-          <aside class="side-notes" aria-label="Project details">
+    <main class="page" id="main">
+      <article id="amd-zen5" aria-labelledby="p2-title">
+        <p class="back"><a href="index.html#projects">All projects</a></p>
+        <h1 class="wide" id="p2-title">AMD Zen5 Software Optimization Guide</h1>
+        <div class="row">
+          <figure class="cover">
+            <img src="assets/projects/amd-zen5-cover.jpg" alt="Cover of the Software Optimization Guide for the AMD Zen5 Microarchitecture" width="918" height="1178" />
+          </figure>
+          <div>
             <dl>
-              <dt>Skills</dt>
-              <dd>Editing, content architecture, formatting, working with subject matter experts</dd>
-              <dt>Issued</dt>
-              <dd>August 2024, publication 58455</dd>
-              <dt>Published</dt>
-              <dd><a href="https://docs.amd.com/search/all?query=58455&amp;content-lang=en-US" target="_blank" rel="noopener">View the guide on docs.amd.com</a></dd>
-            </dl>
-          </aside>
-          <div class="doc-body">
-            <p class="more-link back-link"><a href="index.html#projects">All projects</a></p>
-            <h1 id="p2-title">AMD Zen5 Software Optimization Guide</h1>
-            <figure class="project-media project-media--still">
-              <img src="assets/projects/amd-zen5.jpg" alt="Cover of the Software Optimization Guide for the AMD Zen5 Microarchitecture" width="1142" height="665" />
-            </figure>
-            <dl class="project-facts">
               <div>
                 <dt>Problem</dt>
                 <dd>Processor optimization guidance has to be clear and exact for developers writing performance-sensitive software.</dd>
@@ -113,30 +81,30 @@
                 <dd>The guide is public on docs.amd.com, where compiler, assembler, and low-level software developers use it for architecture behavior, optimization trade-offs, and performance recommendations.</dd>
               </div>
             </dl>
+            <dl class="notes">
+              <dt>Skills</dt>
+              <dd>Editing, content architecture, formatting, working with subject matter experts</dd>
+              <dt>Issued</dt>
+              <dd>August 2024, publication 58455</dd>
+              <dt>Published</dt>
+              <dd><a href="https://docs.amd.com/search/all?query=58455&amp;content-lang=en-US" target="_blank" rel="noopener">View the guide on docs.amd.com</a></dd>
+            </dl>
           </div>
         </div>
       </article>
 
-      <section class="section">
-        <div class="container doc-row">
-          <div class="doc-body">
-            <p class="more-link">Next project: <a href="docs-metrics.html">Documentation metrics dashboard</a></p>
-          </div>
-        </div>
-      </section>
+      <p class="next">
+        <span class="soft">Next project</span><br />
+        <a class="wide" href="docs-metrics.html">Docs dashboard</a>
+      </p>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>Isaiah Peebles, technical writer</p>
-        <ul class="footer-links">
-          <li><a href="mailto:isaiahpeebles001@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-        </ul>
-        <p class="colophon" data-colophon></p>
-      </div>
+    <footer>
+      <ul class="links">
+        <li><a href="mailto:isaiahpeebles001@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/isaiahpeebles/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/IsaiahPeebles" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
     </footer>
   </body>
 </html>
